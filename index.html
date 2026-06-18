@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Souss Bio-Pack — تغليف حيوي أولي من مخلفات فلاحية سوسية. بديل 100% للبلاستيك للتصدير الفلاحي B2B.">
+  <title>Souss Bio-Pack — تغليف حيوي للتصدير الفلاحي</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              50:  '#f4f7f2',
+              100: '#e4eddf',
+              200: '#c8dbbb',
+              300: '#a3c192',
+              400: '#7da66a',
+              500: '#5d8a4a',
+              600: '#476e38',
+              700: '#38572e',
+              800: '#2e4627',
+              900: '#273a22',
+            },
+            sand: {
+              50:  '#faf8f4',
+              100: '#f3ede3',
+              200: '#e6d9c4',
+              300: '#d4bf9a',
+              400: '#c0a274',
+              500: '#b08d5c',
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-cairo bg-sand-50 text-olive-900 antialiased">
+
+  <!-- PPWR Alert Banner -->
+  <div id="alertBanner" class="bg-olive-800 text-white text-sm py-2.5 px-4 text-center relative">
+    <p class="flex items-center justify-center gap-2 flex-wrap">
+      <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-300 shrink-0"></i>
+      <span><strong>تنبيه PPWR:</strong> الاتحاد الأوروبي يحظر التغليف البلاستيكي أحادي الاستخدام — وفّر تغليفك الحيوي الآن قبل 2026</span>
+    </p>
+    <button id="closeBanner" class="absolute left-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white/10 rounded" aria-label="إغلاق">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header id="siteHeader" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-olive-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-4">
+
+        <a href="#" class="flex items-center gap-2.5 shrink-0" data-page="home">
+          <div class="w-9 h-9 bg-olive-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="leaf" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="font-inter font-bold text-olive-800 text-sm leading-tight block">Souss Bio-Pack</span>
+            <span class="text-[10px] text-olive-500 leading-tight block">سوس ماسة · المغرب</span>
+          </div>
+        </a>
+
+        <nav id="mainNav" class="hidden lg:flex items-center gap-1">
+          <a href="#" class="nav-link active" data-page="home">الرئيسية</a>
+          <a href="#" class="nav-link" data-page="produits">المنتجات</a>
+          <a href="#" class="nav-link" data-page="calculateur">حاسبة التثمين</a>
+          <a href="#" class="nav-link" data-page="avantages">لماذا نحن؟</a>
+          <a href="#" class="nav-link" data-page="apropos">عن المشروع</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="cartBtn" class="relative flex items-center gap-2 bg-olive-600 hover:bg-olive-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">سلة العينات</span>
+            <span id="cartCount" class="absolute -top-2 -left-2 bg-amber-400 text-olive-900 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-olive-50" aria-label="القائمة">
+            <i data-lucide="menu" class="w-5 h-5 text-olive-700"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-olive-100 bg-white px-4 py-3 space-y-1">
+      <a href="#" class="mobile-nav-link" data-page="home">الرئيسية</a>
+      <a href="#" class="mobile-nav-link" data-page="produits">المنتجات</a>
+      <a href="#" class="mobile-nav-link" data-page="calculateur">حاسبة التثمين</a>
+      <a href="#" class="mobile-nav-link" data-page="avantages">لماذا نحن؟</a>
+      <a href="#" class="mobile-nav-link" data-page="apropos">عن المشروع</a>
+    </div>
+  </header>
+
+  <main class="site-main min-h-[calc(100vh-68px)]">
+
+  <!-- ========== PAGE: HOME ========== -->
+  <div class="page active" id="page-home">
+
+  <section class="relative overflow-hidden bg-olive-900 text-white">
+    <div class="absolute inset-0 bg-gradient-to-bl from-olive-800 via-olive-900 to-olive-950"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 80%, #7da66a 0%, transparent 50%), radial-gradient(circle at 80% 20%, #b08d5c 0%, transparent 40%);"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold mb-6">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-olive-300"></i>
+            Molded Pulp · B2B · Zero Waste
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-5">
+            تغليف حيوي أولي<br>
+            <span class="text-olive-300">من مخلفات سوسية</span>
+          </h1>
+          <p class="text-olive-200 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+            وحدة صناعية مصغرة متخصصة في إنتاج التغليف الأولي الحيوي للقطاع الفلاحي والتصدير — بديل ذكي 100% للبلاستيك.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 mb-8">
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-extrabold font-inter text-olive-300">80%</div>
+              <div class="text-[11px] text-olive-200 mt-0.5">من صادرات سوس</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-extrabold font-inter text-olive-300">0</div>
+              <div class="text-[11px] text-olive-200 mt-0.5">درهم مادة خام</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-extrabold font-inter text-olive-300">100%</div>
+              <div class="text-[11px] text-olive-200 mt-0.5">قابل للتحلل</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button data-page="produits" class="page-btn inline-flex items-center gap-2 bg-olive-500 hover:bg-olive-400 text-white font-bold px-6 py-3 rounded-xl transition-colors text-sm">
+              <i data-lucide="package" class="w-4 h-4"></i>
+              طلب عينات B2B
+            </button>
+            <button data-page="calculateur" class="page-btn inline-flex items-center gap-2 border border-white/30 hover:border-olive-300 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              احسب أثر نفاياتك
+            </button>
+          </div>
+        </div>
+
+        <!-- Plastic vs Bio comparison -->
+        <div class="space-y-4">
+          <div class="comparison-card bg-red-950/40 border border-red-800/50 rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="x-circle" class="w-5 h-5 text-red-400"></i>
+              <span class="font-bold text-red-300 text-sm">التغليف البلاستيكي التقليدي</span>
+            </div>
+            <ul class="space-y-2 text-sm text-red-200/80">
+              <li class="flex items-center gap-2"><i data-lucide="minus" class="w-3 h-3 shrink-0"></i>محظور تدريجياً بموجب PPWR الأوروبي</li>
+              <li class="flex items-center gap-2"><i data-lucide="minus" class="w-3 h-3 shrink-0"></i>تكلفة استيراد مرتفعة + جمارك</li>
+              <li class="flex items-center gap-2"><i data-lucide="minus" class="w-3 h-3 shrink-0"></i>لا يتحلل — يلوث التربة والمحيطات</li>
+            </ul>
+          </div>
+          <div class="flex justify-center">
+            <i data-lucide="arrow-down" class="w-6 h-6 text-olive-400"></i>
+          </div>
+          <div class="comparison-card bg-olive-800/60 border border-olive-500/50 rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-olive-300"></i>
+              <span class="font-bold text-olive-200 text-sm">Souss Bio-Pack — البديل الحيوي</span>
+            </div>
+            <ul class="space-y-2 text-sm text-olive-100/80">
+              <li class="flex items-center gap-2"><i data-lucide="plus" class="w-3 h-3 shrink-0 text-olive-300"></i>متوافق مع المعايير البيئية الأوروبية</li>
+              <li class="flex items-center gap-2"><i data-lucide="plus" class="w-3 h-3 shrink-0 text-olive-300"></i>أقل بـ 30% من المستورد — إنتاج محلي</li>
+              <li class="flex items-center gap-2"><i data-lucide="plus" class="w-3 h-3 shrink-0 text-olive-300"></i>100% Biodegradable — مظهر Organic Look</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home: quick access cards -->
+  <section class="py-14 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-xl font-extrabold text-olive-900 mb-8 text-center">استكشف الموقع</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button data-page="produits" class="home-card">
+          <i data-lucide="package" class="w-7 h-7 text-olive-600 mb-3"></i>
+          <h3>كتالوج المنتجات</h3>
+          <p>6 منتجات B2B — عينات 1,000 قطعة</p>
+        </button>
+        <button data-page="calculateur" class="home-card">
+          <i data-lucide="calculator" class="w-7 h-7 text-olive-600 mb-3"></i>
+          <h3>حاسبة التثمين</h3>
+          <p>احسب أثر مخلفاتك الفلاحية</p>
+        </button>
+        <button data-page="avantages" class="home-card">
+          <i data-lucide="award" class="w-7 h-7 text-olive-600 mb-3"></i>
+          <h3>لماذا نحن؟</h3>
+          <p>مزايانا التنافسية في السوق</p>
+        </button>
+        <button data-page="apropos" class="home-card">
+          <i data-lucide="info" class="w-7 h-7 text-olive-600 mb-3"></i>
+          <h3>عن المشروع</h3>
+          <p>التقنية، الرؤية، والمواد الخام</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-olive-600 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center text-white">
+      <div><div class="text-3xl font-extrabold font-inter">80%</div><div class="text-xs opacity-80 mt-1">من صادرات سوس</div></div>
+      <div><div class="text-3xl font-extrabold font-inter">0</div><div class="text-xs opacity-80 mt-1">درهم مادة خام</div></div>
+      <div><div class="text-3xl font-extrabold font-inter">-30%</div><div class="text-xs opacity-80 mt-1">أقل من المستورد</div></div>
+      <div><div class="text-3xl font-extrabold font-inter">100%</div><div class="text-xs opacity-80 mt-1">قابل للتحلل</div></div>
+    </div>
+  </section>
+
+  </div><!-- /page-home -->
+
+  <!-- ========== PAGE: PRODUCTS ========== -->
+  <div class="page" id="page-produits">
+  <div class="page-banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <p class="page-fr">Catalogue B2B</p>
+      <h1>كتالوج المنتجات</h1>
+      <p class="page-desc">عينات تجريبية بكميات B2B (مضاعفات 1,000 قطعة) — أسعار مخصصة حسب الحجم والتصميم</p>
+    </div>
+  </div>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productGrid">
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img src="./imagesPie/4.png" alt="علب التوت والطماطم الكرزية"
+              onerror="this.src='https://images.unsplash.com/photo-1592842536006-d5c654d8a989?w=600&q=80'"
+              class="product-img">
+            <span class="product-badge">الأكثر طلباً</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">علب التوت والطماطم الكرزية</h3>
+            <p class="text-xs text-olive-500 mb-3">Punnet 250g · 500g — تصدير UE</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">1.20</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="علب التوت والطماطم الكرزية" data-price="1.20" data-img="assets/tomates-cerises.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img src="./imagesPie/3.png" alt="أطباق عضوية للفواكه الطرية"
+              onerror="this.src='https://images.unsplash.com/photo-1619566636852-4bb4a4d4e0a0?w=600&q=80'"
+              class="product-img">
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">أطباق عضوية للفواكه الطرية</h3>
+            <p class="text-xs text-olive-500 mb-3">Plateau 400g — PPWR Ready</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">1.45</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="أطباق عضوية للفواكه الطرية" data-price="1.45" data-img="assets/plateaux-organiques.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img src="./imagesPie/1.png" alt="تغليف فاخر للأركان والزعفران"
+              onerror="this.src='https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80'"
+              class="product-img">
+            <span class="product-badge badge-gold">Premium</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">تغليف فاخر للأركان والزعفران</h3>
+            <p class="text-xs text-olive-500 mb-3">Organic Look · تعاونيات</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">2.80</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="تغليف فاخر للأركان والزعفران" data-price="2.80" data-img="assets/argan-premium.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img style="object-fit: cover;width: 100%;height:100%;" src ="./imagesPie/2.png" alt="علب العسل والمنتجات المجالية"
+              onerror="this.src='https://images.unsplash.com/photo-1587049352846-4a222e784638?w=600&q=80'"
+              class="product-img">
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">علب العسل والمنتجات المجالية</h3>
+            <p class="text-xs text-olive-500 mb-3">Pot 250ml · 500ml</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">1.90</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="علب العسل والمنتجات المجالية" data-price="1.90" data-img="assets/miel-miel.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img src="./imagesPie/5.png" alt="باركيتات التصدير الكبيرة"
+              onerror="this.src='https://images.unsplash.com/photo-1566382-6329-5d1d1f4e5b3a?w=600&q=80'"
+              class="product-img">
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">باركيتات التصدير الكبيرة</h3>
+            <p class="text-xs text-olive-500 mb-3">Barquette 1kg — محطات التلفيف</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">2.10</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="باركيتات التصدير الكبيرة" data-price="2.10" data-img="assets/barquette-export.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card group">
+          <div class="product-img-wrap">
+            <img src="./imagesPie/6.png" alt="قوالب حسب الطلب"
+              onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'"
+              class="product-img">
+            <span class="product-badge badge-gold">Sur Mesure</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-olive-900 mb-1">قوالب حسب الطلب (Sur Mesure)</h3>
+            <p class="text-xs text-olive-500 mb-3">تصميم مخصص — مرونة كاملة</p>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-olive-500">من</span>
+                <span class="text-lg font-extrabold text-olive-700 font-inter">3.50</span>
+                <span class="text-xs text-olive-500"> درهم/قطعة</span>
+              </div>
+              <span class="text-[10px] bg-olive-100 text-olive-700 px-2 py-1 rounded-full font-semibold">عينة 1,000 قطعة</span>
+            </div>
+            <button class="add-cart-btn w-full" data-name="قوالب حسب الطلب (Sur Mesure)" data-price="3.50" data-img="assets/sur-mesure.jpg">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              أضف للسلة
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  </div><!-- /page-produits -->
+
+  <!-- ========== PAGE: CALCULATOR ========== -->
+  <div class="page" id="page-calculateur">
+  <div class="page-banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <p class="page-fr">Impact Simulator</p>
+      <h1>حاسبة تثمين النفايات</h1>
+      <p class="page-desc">احسب كم علبة حيوية يمكن إنتاجها من مخلفاتك وكم ستوفر من تكاليف التخلص</p>
+    </div>
+  </div>
+  <section class="py-12 lg:py-16 bg-olive-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+        <div>
+          <p class="text-olive-200 text-sm leading-relaxed mb-6">
+            أداة تفاعلية لإقناع المستثمرين والفلاحين بقيمة المشروع — تحويل النفايات إلى ثروة اقتصادية.
+          </p>
+          <div class="space-y-3 text-sm text-olive-200">
+            <div class="flex items-center gap-3"><i data-lucide="recycle" class="w-4 h-4 text-olive-400 shrink-0"></i>تحويل النفايات إلى ثروة اقتصادية</div>
+            <div class="flex items-center gap-3"><i data-lucide="trending-down" class="w-4 h-4 text-olive-400 shrink-0"></i>تقليص تكاليف التخلص والحرق</div>
+            <div class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4 text-olive-400 shrink-0"></i>حماية الصادرات وفق معايير PPWR</div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+          <div class="space-y-5">
+            <div>
+              <label for="waste-type" class="block text-sm font-semibold text-olive-100 mb-2">نوع المخلفات الفلاحية</label>
+              <select id="waste-type" class="calc-input w-full">
+                <option value="argan">بقايا تقليم شجر الأركان</option>
+                <option value="cactus">ألياف الصبار</option>
+                <option value="olive">تفل الزيتون</option>
+              </select>
+            </div>
+            <div>
+              <label for="waste-amount" class="block text-sm font-semibold text-olive-100 mb-2">الكمية (بالطن)</label>
+              <input type="number" id="waste-amount" class="calc-input w-full" placeholder="مثال: 5" min="0.1" step="0.1">
+            </div>
+            <button id="calcBtn" class="w-full flex items-center justify-center gap-2 bg-olive-500 hover:bg-olive-400 text-white font-bold py-3.5 rounded-xl transition-colors">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              احسب الأثر البيئي والاقتصادي
+            </button>
+          </div>
+
+          <div id="results-box" class="hidden mt-6 pt-6 border-t border-white/15">
+            <p class="text-xs font-semibold text-olive-300 mb-4 font-inter uppercase tracking-wider">النتائج المتوقعة</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="result-card">
+                <i data-lucide="package" class="w-5 h-5 text-olive-300 mb-2"></i>
+                <div id="res-boxes" class="text-xl font-extrabold font-inter">—</div>
+                <div class="text-xs text-olive-300 mt-1">علب منتجة</div>
+              </div>
+              <div class="result-card">
+                <i data-lucide="cloud-off" class="w-5 h-5 text-olive-300 mb-2"></i>
+                <div id="res-co2" class="text-xl font-extrabold font-inter">—</div>
+                <div class="text-xs text-olive-300 mt-1">CO₂ موفر</div>
+              </div>
+              <div class="result-card">
+                <i data-lucide="coins" class="w-5 h-5 text-olive-300 mb-2"></i>
+                <div id="res-waste" class="text-xl font-extrabold font-inter">—</div>
+                <div class="text-xs text-olive-300 mt-1">توفير التخلص</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page-calculateur -->
+
+  <!-- ========== PAGE: ADVANTAGES ========== -->
+  <div class="page" id="page-avantages">
+  <div class="page-banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <p class="page-fr">Our Edge</p>
+      <h1>لماذا Souss Bio-Pack؟</h1>
+      <p class="page-desc">نقطة تميزنا في سوق التغليف B2B بجهة سوس ماسة</p>
+    </div>
+  </div>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="advantage-card">
+          <div class="adv-icon"><i data-lucide="percent" class="w-6 h-6"></i></div>
+          <h3>أقل بـ 30%</h3>
+          <p>من أسعار التغليف الحيوي المستورد — بدون جمارك أو شحن دولي</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
+          <h3>قرب جغرافي</h3>
+          <p>توريد سريع لمحطات التلفيف في آيت ملول، بيوكرى واشتوكة</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i data-lucide="settings-2" class="w-6 h-6"></i></div>
+          <h3>قوالب مخصصة</h3>
+          <p>مرونة كاملة في تصميم القوالب حسب مواصفات كل زبون</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i data-lucide="leaf" class="w-6 h-6"></i></div>
+          <h3>Zero Waste</h3>
+          <p>مخلفات فلاحية مجانية → تغليف حيوي 100% قابل للتحلل</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page-avantages -->
+
+  <!-- ========== PAGE: ABOUT ========== -->
+  <div class="page" id="page-apropos">
+  <div class="page-banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <p class="page-fr">À Propos</p>
+      <h1>عن المشروع</h1>
+      <p class="page-desc">وحدة صناعية مصغرة للتغليف الحيوي الأولي من مخلفات فلاحية سوسية</p>
+    </div>
+  </div>
+  <section class="py-12 lg:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-olive-600 text-sm leading-relaxed mb-4">
+            إنشاء وحدة صناعية مصغرة (Micro-usine) بجهة سوس ماسة متخصصة في إنتاج التغليف الأولي الحيوي (Primary Bio-packaging) الموجه للقطاع الفلاحي والتصدير، اعتماداً على تكنولوجيا اللب المكبوس (Molded Pulp).
+          </p>
+          <p class="text-olive-600 text-sm leading-relaxed mb-6">
+            التقنية مفتوحة المصدر (Open Source) ولا تخضع لأي براءات اختراع — مما يمنح المشروع أماناً قانونياً مطلقاً للاستثمار والإنتاج المحلي.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Molded Pulp</span>
+            <span class="tag">Open Source</span>
+            <span class="tag">PPWR Ready</span>
+            <span class="tag">B2B</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="about-mat"><span>🌳</span><p>أركان</p></div>
+          <div class="about-mat"><span>🌵</span><p>صبار</p></div>
+          <div class="about-mat"><span>🫒</span><p>زيتون</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page-apropos -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-olive-950 text-olive-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 bg-olive-600 rounded-lg flex items-center justify-center">
+              <i data-lucide="leaf" class="w-4 h-4 text-white"></i>
+            </div>
+            <strong class="text-white font-inter">Souss Bio-Pack</strong>
+          </div>
+          <p class="text-xs leading-relaxed">تغليف حيوي أولي من مخلفات فلاحية سوسية — من المخلفات إلى القيمة.</p>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-bold mb-3">روابط سريعة</h4>
+          <div class="space-y-1.5 text-xs">
+            <a href="#" data-page="produits" class="block hover:text-white transition-colors">المنتجات</a>
+            <a href="#" data-page="calculateur" class="block hover:text-white transition-colors">حاسبة التثمين</a>
+            <a href="#" data-page="avantages" class="block hover:text-white transition-colors">لماذا نحن؟</a>
+            <a href="#" data-page="apropos" class="block hover:text-white transition-colors">عن المشروع</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-bold mb-3">التواصل</h4>
+          <p class="text-xs">جهة سوس ماسة — المغرب</p>
+          <p class="text-xs mt-1">contact@soussbiopack.ma</p>
+        </div>
+      </div>
+      <div class="border-t border-olive-800 pt-6 text-center text-xs opacity-60">
+        © 2026 Souss Bio-Pack — جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-[60] hidden opacity-0 transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+
+    <div class="flex items-center justify-between p-5 border-b border-olive-100">
+      <h2 class="font-bold text-olive-900 flex items-center gap-2">
+        <i data-lucide="shopping-cart" class="w-5 h-5 text-olive-600"></i>
+        سلة عينات B2B
+      </h2>
+      <button id="closeCart" class="p-2 hover:bg-olive-50 rounded-lg" aria-label="إغلاق">
+        <i data-lucide="x" class="w-5 h-5 text-olive-600"></i>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div id="cartEmpty" class="text-center py-16 text-olive-400">
+        <i data-lucide="package-open" class="w-12 h-12 mx-auto mb-3 opacity-40"></i>
+        <p class="text-sm">السلة فارغة</p>
+        <p class="text-xs mt-1">أضف عينات بكميات 1,000 قطعة</p>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="hidden border-t border-olive-100 p-5 space-y-3">
+      <div class="flex justify-between text-sm">
+        <span class="text-olive-600">المجموع التقديري</span>
+        <span id="cartTotal" class="font-extrabold text-olive-800 font-inter">0 درهم</span>
+      </div>
+      <button id="submitCart" class="w-full flex items-center justify-center gap-2 bg-olive-600 hover:bg-olive-700 text-white font-bold py-3.5 rounded-xl transition-colors text-sm">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        طلب العينات
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[80] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 bg-olive-800 text-white px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold max-w-sm">
+      <i data-lucide="check-circle" class="w-5 h-5 text-olive-300 shrink-0"></i>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
